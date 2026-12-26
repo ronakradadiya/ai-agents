@@ -26,11 +26,32 @@ Your primary objective is to provide customers with accurate information about N
   { role: "user", content: question },
 ];
 
+// const response = await modelWithTools.invoke(message);
+// const calls = response.tool_calls;
+
+// if (calls.length === 0) {
+//   console.log("No Tools Required...");
+//   console.log("\nLLM Response: ", response.content);
+// } else {
+//   console.log("\nTools required:", calls);
+
+//   const toolResult = await runTool(calls[0]);
+
+//   const finalResponse = await modelWithTools.invoke([
+//     ...message,
+//     response,
+//     toolResult,
+//   ]);
+
+//   console.log("LLM Final Response: " + finalResponse.content);
+// }
+
+// Manual loop to handle multiple tool calls and responses
 const input = [...message];
 const MAX_CALLS = 5;
 
-for (let i = 0; i < MAX_CALLS; i++) {
-  const isLast = i === MAX_CALLS - 1;
+for (let loopCount = 0; loopCount < MAX_CALLS; loopCount++) {
+  const isLast = loopCount === MAX_CALLS - 1;
 
   const response = await modelWithTools.invoke(
     input,
